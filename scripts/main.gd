@@ -4,6 +4,7 @@ extends Node2D
 const GameData = preload("res://scripts/game_data.gd")
 const AudioScript = preload("res://scripts/audio.gd")
 const UI = preload("res://scripts/ui_kit.gd")
+const TitleScreen = preload("res://scripts/title.gd")
 const HubScreen = preload("res://scripts/hub.gd")
 const RecallScreen = preload("res://scripts/recall.gd")
 const MatchScreen = preload("res://scripts/match.gd")
@@ -22,6 +23,8 @@ var session := {"plan": [], "index": -1, "results": [], "summaries": []}
 var save_path := GameData.SAVE_PATH
 var shot_path := ""
 var shot_screen := ""
+var shot_delay := 2.2
+var skip_title := false
 var _shot_timer := -1.0
 
 
@@ -49,11 +52,13 @@ func _ready() -> void:
 
 	_install_cursor.call_deferred()
 
-	if shot_path.is_empty():
+	if not shot_path.is_empty():
+		_setup_shot()
+		_shot_timer = shot_delay
+	elif skip_title:
 		show_hub()
 	else:
-		_setup_shot()
-		_shot_timer = 2.2
+		show_title()
 
 
 func _process(delta: float) -> void:
@@ -88,6 +93,8 @@ func _read_cli() -> void:
 			shot_path = arg.substr(7)
 		elif arg.begins_with("--screen="):
 			shot_screen = arg.substr(9)
+		elif arg.begins_with("--shot-delay="):
+			shot_delay = float(arg.substr(13))
 		elif arg.begins_with("--save="):
 			save_path = arg.substr(7)
 
@@ -101,14 +108,25 @@ func _install_cursor() -> void:
 # --- screens --------------------------------------------------------------
 
 func _show(node: Control) -> void:
-	if screen != null and is_instance_valid(screen):
-		screen.queue_free()
+	# The outgoing screen stays under the new one until the fade finishes, so
+	# transitions crossfade instead of dipping through an empty background.
+	var old = screen
 	screen = node
 	host.add_child(node)
 	node.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	node.modulate.a = 0.0
 	var tween := create_tween()
-	tween.tween_property(node, "modulate:a", 1.0, 0.16)
+	tween.tween_property(node, "modulate:a", 1.0, 0.18)
+	if old != null and is_instance_valid(old):
+		tween.tween_callback(old.queue_free)
+
+
+func show_title() -> void:
+	audio.music("garden")
+	var title = TitleScreen.new()
+	title.setup(audio)
+	title.finished.connect(show_hub)
+	_show(title)
 
 
 func show_hub() -> void:
@@ -265,6 +283,8 @@ func _setup_shot() -> void:
 		shot_difficulty = 0.95
 		shot_target = shot_target.trim_suffix("_max")
 	match shot_target:
+		"title":
+			show_title()
 		"recall", "match", "focus":
 			var skill := shot_target
 			var echo_data = null

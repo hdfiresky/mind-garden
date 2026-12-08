@@ -16,6 +16,7 @@ var _time := 0.0
 var _hover := Vector2(-1000, -1000)
 var _mouse_down := false
 var _button_rect := Rect2()
+var _leaf_gain := 0
 
 
 func setup(save_data: Dictionary, results_data: Array, summaries_data: Array, finish: Dictionary, audio_ref: Node) -> void:
@@ -24,6 +25,10 @@ func setup(save_data: Dictionary, results_data: Array, summaries_data: Array, fi
 	summaries = summaries_data
 	finish_data = finish
 	audio = audio_ref
+
+	_leaf_gain = int(finish.get("bonus", 0))
+	for item in summaries_data:
+		_leaf_gain += int(item.get("xp_gain", 0))
 
 
 func _ready() -> void:
@@ -58,7 +63,7 @@ func _gui_input(event: InputEvent) -> void:
 func _draw() -> void:
 	UI.draw_sky(self)
 	UI.draw_ground(self, 312.0, 640.0)
-	draw_rect(Rect2(Vector2.ZERO, UI.VIEW), Color(0.05, 0.05, 0.12, 0.38))
+	draw_rect(Rect2(Vector2.ZERO, UI.VIEW), Color(0.05, 0.05, 0.12, 0.54))
 
 	var grew := int(finish_data.get("stage_after", 1)) > int(finish_data.get("stage_before", 1))
 
@@ -72,7 +77,7 @@ func _draw() -> void:
 		UI.text(self, "the garden grew", Vector2(462, 40), 9, UI.MINT)
 
 	# Per-skill rows.
-	UI.panel(self, Rect2(48, 76, 544, 152))
+	UI.panel(self, Rect2(48, 68, 544, 160))
 	var row_y := 84.0
 	for i in range(results.size()):
 		var result: Dictionary = results[i]
@@ -83,7 +88,8 @@ func _draw() -> void:
 		UI.icon(self, String(UI.SKILL_ICONS.get(skill, "ui/icon_memory")), Vector2(64, row_y + 7))
 		UI.text(self, name, Vector2(88, row_y + 17), 10, UI.PAPER)
 		UI.text(self, String(GameData.SKILL_BLURBS.get(skill, "")), Vector2(88 + UI.text_width(name, 10) + 9, row_y + 17), 8, UI.MUTED)
-		UI.bar(self, Rect2(88, row_y + 24, 230, 6), float(result.get("accuracy", 0.0)), color)
+		var row_reveal := smoothstep(0.0, 1.0, clampf((_time - 0.25 - i * 0.10) / 0.5, 0.0, 1.0))
+		UI.bar(self, Rect2(88, row_y + 24, 230, 6), float(result.get("accuracy", 0.0)) * row_reveal, color)
 		UI.text(self, _detail(skill, result), Vector2(330, row_y + 17), 8, UI.PAPER_DIM)
 		var delta := float(summary.get("delta", 0.0))
 		var rounded := snappedf(delta, 0.1)
@@ -103,13 +109,21 @@ func _draw() -> void:
 	# Footer garden.
 	UI.panel(self, Rect2(48, 236, 544, 102))
 	var stage := int(finish_data.get("stage_after", GameData.garden_stage(save)))
+	var reveal := smoothstep(0.0, 1.0, clampf((_time - 0.15) / 0.75, 0.0, 1.0))
+	if grew:
+		var bloom_t := (_time - 0.35) / 1.1
+		if bloom_t >= 0.0 and bloom_t < 1.0:
+			var bloom_frame := clampi(int(bloom_t * 4.0), 0, 3)
+			UI.frame(self, "fx/bloom", bloom_frame, Rect2(56, 260, 64, 64), 4, Color(1, 1, 1, 1.0 - bloom_t * 0.7))
 	UI.frame(self, "chars/sapling", stage - 1, Rect2(72, 274, 32, 48), 5)
 
 	var stage_label := "Garden stage %d of 5" % stage
 	UI.text(self, stage_label, Vector2(118, 260), 10, UI.PAPER)
-	UI.bar(self, Rect2(118, 266, 180, 6), GameData.stage_progress(save), UI.MINT)
+	UI.bar(self, Rect2(118, 266, 180, 6), GameData.stage_progress(save) * reveal, UI.MINT)
+	var leaf_t := smoothstep(0.0, 1.0, clampf((_time - 0.4) / 0.7, 0.0, 1.0))
+	var leaves := int(save.get("xp", 0)) - _leaf_gain + int(round(float(_leaf_gain) * leaf_t))
 	var streak := int(finish_data.get("streak", save.get("streak", 0)))
-	UI.text(self, "streak %d  -  %d leaves" % [streak, int(save.get("xp", 0))], Vector2(118, 288), 8, UI.PAPER_DIM)
+	UI.text(self, "streak %d  -  %d leaves" % [streak, leaves], Vector2(118, 288), 8, UI.PAPER_DIM)
 	var echoes := int(finish_data.get("echoes", GameData.echo_count(save)))
 	if echoes > 0:
 		var echo_word := "echo" if echoes == 1 else "echoes"

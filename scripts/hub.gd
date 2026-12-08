@@ -37,13 +37,11 @@ const STATIONS := [
 
 const FLOWERS := [
 	Vector2(252, 306), Vector2(336, 312), Vector2(356, 304), Vector2(452, 310),
-	Vector2(478, 306), Vector2(552, 312), Vector2(620, 304), Vector2(628, 312),
-	Vector2(244, 318), Vector2(268, 306), Vector2(312, 306), Vector2(344, 318),
-	Vector2(364, 312), Vector2(432, 306), Vector2(444, 318), Vector2(492, 306),
-	Vector2(492, 318), Vector2(544, 306), Vector2(560, 318), Vector2(616, 318),
-	Vector2(256, 310), Vector2(384, 318), Vector2(536, 316), Vector2(600, 310),
+	Vector2(478, 306), Vector2(244, 318), Vector2(268, 306), Vector2(312, 306),
+	Vector2(344, 318), Vector2(364, 312), Vector2(432, 306), Vector2(444, 318),
+	Vector2(492, 306), Vector2(492, 318), Vector2(256, 310), Vector2(384, 318),
 ]
-const STONES := [Vector2(320, 314), Vector2(576, 308), Vector2(430, 318)]
+const STONES := [Vector2(320, 314), Vector2(430, 318)]
 
 
 func setup(save_data: Dictionary, audio_ref: Node) -> void:
@@ -117,6 +115,7 @@ func _bubble_text() -> String:
 func _draw() -> void:
 	UI.draw_sky(self)
 	UI.draw_ground(self, 296.0, 240.0, 560.0)
+	_draw_path_and_depth()
 
 	# Quiet garden dressing behind the stations.
 	UI.frame(self, "world/bench", 0, Rect2(456, 304, 32, 16), 1, Color(1, 1, 1, 0.9))
@@ -129,15 +128,20 @@ func _draw() -> void:
 	for pos in STONES:
 		UI.frame(self, "world/stone", 0, Rect2(pos.x - 8, pos.y - 12, 16, 16), 1, Color(1, 1, 1, 0.9))
 
+	# The sapling grows where the trail begins, the garden's quiet centrepiece.
 	var stage := GameData.garden_stage(save)
-	UI.frame(self, "chars/sapling", stage - 1, Rect2(576, 248, 32, 48), 5)
-	UI.text_center(self, Rect2(560, 228, 64, 10), "stage %d" % stage, 8, UI.MUTED)
+	UI.frame(self, "chars/sapling", stage - 1, Rect2(342, 270, 32, 48), 5)
+	for pip in range(5):
+		var pip_rect := Rect2(344 + pip * 7, 323, 4, 3)
+		draw_rect(pip_rect, UI.MINT if pip < stage else Color(0.30, 0.28, 0.40))
 
 	for station in STATIONS:
 		var id := String(station.id)
 		var lit := (_hover_station == id or _selected == id)
 		var sprint := UI.skill_color(id)
 		var bob := sin(_time * 1.8 + station.x * 0.01) * 1.0
+		var prop_h: float = 40.0 if id == "focus" else 32.0
+		var prop_top: float = float(station.y) - prop_h
 		if id == "recall":
 			UI.frame(self, "world/lantern", int(_time * 2.0) % 2, Rect2(station.x - 8, station.y - 32, 16, 32), 2)
 		elif id == "match":
@@ -145,11 +149,14 @@ func _draw() -> void:
 		else:
 			UI.frame(self, "world/shrine", 0, Rect2(station.x - 16, station.y - 40, 32, 40), 1)
 
-		var badge := Rect2(station.x - 9, station.y - 72 + bob, 18, 18)
+		# The skill badge sits on its station, tied by a thin stem.
+		var badge_y: float = prop_top - 24.0 + bob * 0.6
+		draw_line(Vector2(station.x, badge_y + 18), Vector2(station.x, prop_top - 1), Color(sprint, 0.38), 1.0)
+		var badge := Rect2(station.x - 9, badge_y, 18, 18)
 		UI.panel(self, badge, "ui/panel")
 		UI.icon(self, String(station.icon), badge.position + Vector2(1, 1))
 		if lit:
-			UI.outline(self, Rect2(station.x - 26, station.y - 74, 52, 80), sprint, 1.0)
+			UI.outline(self, Rect2(station.x - 26, badge_y - 4, 52, station.y - badge_y + 8), sprint, 1.0)
 		UI.text_center(self, Rect2(station.x - 32, 334, 64, 10), String(GameData.SKILL_NAMES[id]), 8, UI.PAPER if lit else UI.PAPER_DIM)
 
 	# Lumen drifts above the garden.
@@ -165,6 +172,28 @@ func _draw() -> void:
 	_draw_bubble()
 	_draw_plan_panel()
 	_draw_top_bar()
+
+
+func _draw_path_and_depth() -> void:
+	# A trodden trail leaves through the lower edge and narrows to the horizon.
+	var near_l := 334.0
+	var near_r := 374.0
+	var far_l := 355.0
+	var far_r := 361.0
+	draw_colored_polygon(PackedVector2Array([
+		Vector2(near_l, 360), Vector2(near_r, 360),
+		Vector2(far_r, 296), Vector2(far_l, 296),
+	]), Color(0.36, 0.25, 0.18, 0.85))
+	# Frayed edges, so it does not read as a cut-out slab.
+	var edge := Color(0.29, 0.20, 0.15, 0.55)
+	draw_line(Vector2(near_l, 360), Vector2(far_l, 296), edge, 1.0)
+	draw_line(Vector2(near_r, 360), Vector2(far_r, 296), edge, 1.0)
+	for pebble in [[346.0, 350.0, 3.0], [362.0, 339.0, 2.0], [352.0, 330.0, 2.0],
+			[364.0, 320.0, 3.0], [357.0, 310.0, 2.0], [350.0, 341.0, 2.0]]:
+		draw_rect(Rect2(pebble[0], pebble[1], pebble[2], 2), Color(0.44, 0.33, 0.24, 0.75))
+	# The near edge of the garden settles into shadow.
+	for i in range(10):
+		draw_rect(Rect2(0, 340 + i * 2.0, UI.VIEW.x, 2), Color(0.03, 0.03, 0.07, 0.005 * float(i + 1)))
 
 
 func _draw_top_bar() -> void:

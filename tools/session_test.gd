@@ -29,6 +29,7 @@ func _run() -> void:
 
 	var main = MainScript.new()
 	main.save_path = path
+	main.skip_title = true
 	get_root().add_child(main)
 	check(main.screen != null and main.screen.has_method("_bubble_text"), "boots into the hub")
 
