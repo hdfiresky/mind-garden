@@ -14,6 +14,8 @@ with `artkit` and Pillow installed; the game itself ships ready-to-run assets.
 godot --path .
 ```
 
+Prebuilt downloads: [releases](https://github.com/hdfiresky/mind-garden/releases).
+
 - **Begin practice**: click the button or press `Enter`.
 - **Recall**: watch four lantern orbs flash, then tap the same order (mouse or
   `1`-`4`). A miss reveals the rest instead of ending the round.
