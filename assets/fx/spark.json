@@ -1,0 +1,40 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "spark",
+  "width": 16,
+  "height": 16,
+  "frames": 4,
+  "cols": 4,
+  "rows": 1,
+  "anchor": [
+    8,
+    8
+  ],
+  "fps": 14.285714285714286,
+  "scale_class": "world",
+  "layers": [
+    "glow",
+    "spark"
+  ],
+  "tags": [
+    {
+      "name": "burst",
+      "from": 1,
+      "to": 4,
+      "duration_ms": 70,
+      "direction": "once"
+    }
+  ],
+  "palette": [
+    "#d99d13",
+    "#f7dfa6",
+    "#fcf4e1",
+    "#32c8a6",
+    "#bceee3",
+    "#e9f9f6"
+  ],
+  "meta": {
+    "play": "once",
+    "anchor_note": "centre of the burst"
+  }
+}

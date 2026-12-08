@@ -1,0 +1,31 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "critter",
+  "width": 12,
+  "height": 12,
+  "frames": 2,
+  "cols": 2,
+  "rows": 1,
+  "anchor": [
+    6,
+    12
+  ],
+  "fps": 3.8461538461538463,
+  "scale_class": "world",
+  "layers": [
+    "shadow",
+    "body",
+    "wing"
+  ],
+  "tags": [
+    {
+      "name": "flutter",
+      "from": 1,
+      "to": 2,
+      "duration_ms": 260,
+      "direction": "forward"
+    }
+  ],
+  "palette": [],
+  "meta": {}
+}

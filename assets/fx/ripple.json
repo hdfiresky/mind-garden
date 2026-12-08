@@ -1,0 +1,36 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "ripple",
+  "width": 24,
+  "height": 24,
+  "frames": 3,
+  "cols": 3,
+  "rows": 1,
+  "anchor": [
+    12,
+    12
+  ],
+  "fps": 11.11111111111111,
+  "scale_class": "world",
+  "layers": [
+    "ring"
+  ],
+  "tags": [
+    {
+      "name": "fade",
+      "from": 1,
+      "to": 3,
+      "duration_ms": 90,
+      "direction": "forward"
+    }
+  ],
+  "palette": [
+    "#a73a30",
+    "#e5aba6",
+    "#f6e3e1"
+  ],
+  "meta": {
+    "play": "loop",
+    "anchor_note": "centre of the ring"
+  }
+}

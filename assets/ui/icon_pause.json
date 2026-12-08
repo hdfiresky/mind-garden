@@ -1,0 +1,21 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "icon_pause",
+  "width": 16,
+  "height": 16,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    8,
+    8
+  ],
+  "fps": 8.0,
+  "scale_class": "ui",
+  "layers": [
+    "glyph"
+  ],
+  "tags": [],
+  "palette": [],
+  "meta": {}
+}

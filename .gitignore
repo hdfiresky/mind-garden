@@ -1,0 +1,14 @@
+.godot/
+build/
+android/
+signing/
+keys/
+*.keystore
+*.pass
+tools/bin/
+screenshots/
+art/preview/
+__pycache__/
+*.pyc
+*.log
+*.tmp

@@ -1,0 +1,25 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "pond",
+  "width": 48,
+  "height": 32,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    24,
+    32
+  ],
+  "fps": 8.0,
+  "scale_class": "world",
+  "layers": [
+    "shadow",
+    "water",
+    "rim",
+    "lily",
+    "fx"
+  ],
+  "tags": [],
+  "palette": [],
+  "meta": {}
+}

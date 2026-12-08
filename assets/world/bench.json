@@ -1,0 +1,56 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "bench",
+  "width": 32,
+  "height": 16,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    16,
+    16
+  ],
+  "fps": 8.0,
+  "scale_class": "world",
+  "layers": [
+    "shadow",
+    "base",
+    "detail"
+  ],
+  "tags": [],
+  "palette": [
+    [
+      205,
+      150,
+      111,
+      255
+    ],
+    [
+      93,
+      58,
+      32,
+      255
+    ],
+    [
+      71,
+      44,
+      25,
+      255
+    ],
+    [
+      57,
+      84,
+      55,
+      255
+    ],
+    [
+      44,
+      64,
+      42,
+      255
+    ],
+    "#241b2f",
+    "#00000055"
+  ],
+  "meta": {}
+}

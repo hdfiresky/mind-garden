@@ -1,0 +1,24 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "bg_near",
+  "width": 640,
+  "height": 360,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    0,
+    0
+  ],
+  "fps": 8.0,
+  "scale_class": "world",
+  "layers": [
+    "trunks",
+    "canopy",
+    "foliage",
+    "fx"
+  ],
+  "tags": [],
+  "palette": [],
+  "meta": {}
+}

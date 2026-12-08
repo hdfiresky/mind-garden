@@ -1,0 +1,23 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "emblem",
+  "width": 32,
+  "height": 32,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    16,
+    16
+  ],
+  "fps": 8.0,
+  "scale_class": "ui",
+  "layers": [
+    "ring",
+    "sprout",
+    "fx"
+  ],
+  "tags": [],
+  "palette": [],
+  "meta": {}
+}

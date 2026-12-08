@@ -1,0 +1,36 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "motes",
+  "width": 8,
+  "height": 8,
+  "frames": 2,
+  "cols": 2,
+  "rows": 1,
+  "anchor": [
+    4,
+    4
+  ],
+  "fps": 2.5,
+  "scale_class": "world",
+  "layers": [
+    "mote"
+  ],
+  "tags": [
+    {
+      "name": "drift",
+      "from": 1,
+      "to": 2,
+      "duration_ms": 400,
+      "direction": "forward"
+    }
+  ],
+  "palette": [
+    "#d99d13",
+    "#f7dfa6",
+    "#fcf4e1"
+  ],
+  "meta": {
+    "play": "loop",
+    "anchor_note": "speck centre"
+  }
+}

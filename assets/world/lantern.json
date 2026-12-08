@@ -1,0 +1,32 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "lantern",
+  "width": 16,
+  "height": 32,
+  "frames": 2,
+  "cols": 2,
+  "rows": 1,
+  "anchor": [
+    8,
+    32
+  ],
+  "fps": 2.2222222222222223,
+  "scale_class": "world",
+  "layers": [
+    "shadow",
+    "post",
+    "glow",
+    "lamp"
+  ],
+  "tags": [
+    {
+      "name": "flicker",
+      "from": 1,
+      "to": 2,
+      "duration_ms": 450,
+      "direction": "forward"
+    }
+  ],
+  "palette": [],
+  "meta": {}
+}

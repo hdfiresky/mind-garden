@@ -1,0 +1,36 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "focus_ring",
+  "width": 48,
+  "height": 48,
+  "frames": 3,
+  "cols": 3,
+  "rows": 1,
+  "anchor": [
+    24,
+    24
+  ],
+  "fps": 7.142857142857143,
+  "scale_class": "world",
+  "layers": [
+    "ring",
+    "glow"
+  ],
+  "tags": [
+    {
+      "name": "pulse",
+      "from": 1,
+      "to": 3,
+      "duration_ms": 140,
+      "direction": "forward"
+    }
+  ],
+  "palette": [
+    "#cd7413",
+    "#f6cb9d"
+  ],
+  "meta": {
+    "play": "loop",
+    "anchor_note": "target centre"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "sapling",
+  "width": 32,
+  "height": 48,
+  "frames": 5,
+  "cols": 5,
+  "rows": 1,
+  "anchor": [
+    16,
+    48
+  ],
+  "fps": 5.0,
+  "scale_class": "world",
+  "layers": [
+    "shadow",
+    "soil",
+    "stem",
+    "leaves",
+    "bloom",
+    "fx"
+  ],
+  "tags": [
+    {
+      "name": "stage1",
+      "from": 1,
+      "to": 1,
+      "duration_ms": 200,
+      "direction": "once"
+    },
+    {
+      "name": "stage2",
+      "from": 2,
+      "to": 2,
+      "duration_ms": 200,
+      "direction": "once"
+    },
+    {
+      "name": "stage3",
+      "from": 3,
+      "to": 3,
+      "duration_ms": 200,
+      "direction": "once"
+    },
+    {
+      "name": "stage4",
+      "from": 4,
+      "to": 4,
+      "duration_ms": 200,
+      "direction": "once"
+    },
+    {
+      "name": "stage5",
+      "from": 5,
+      "to": 5,
+      "duration_ms": 200,
+      "direction": "once"
+    }
+  ],
+  "palette": [],
+  "meta": {}
+}

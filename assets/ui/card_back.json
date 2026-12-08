@@ -1,0 +1,23 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "card_back",
+  "width": 24,
+  "height": 32,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    12,
+    16
+  ],
+  "fps": 8.0,
+  "scale_class": "ui",
+  "layers": [
+    "bg",
+    "border",
+    "mark"
+  ],
+  "tags": [],
+  "palette": [],
+  "meta": {}
+}

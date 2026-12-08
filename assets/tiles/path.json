@@ -1,0 +1,24 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "path",
+  "width": 16,
+  "height": 16,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    0,
+    0
+  ],
+  "fps": 8.0,
+  "scale_class": "world",
+  "layers": [
+    "base",
+    "detail"
+  ],
+  "tags": [],
+  "palette": [],
+  "meta": {
+    "tile": true
+  }
+}

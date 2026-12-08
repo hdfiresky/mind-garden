@@ -1,0 +1,33 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "water",
+  "width": 16,
+  "height": 16,
+  "frames": 2,
+  "cols": 2,
+  "rows": 1,
+  "anchor": [
+    0,
+    0
+  ],
+  "fps": 1.6666666666666667,
+  "scale_class": "world",
+  "layers": [
+    "base",
+    "detail",
+    "glint"
+  ],
+  "tags": [
+    {
+      "name": "flow",
+      "from": 1,
+      "to": 2,
+      "duration_ms": 600,
+      "direction": "forward"
+    }
+  ],
+  "palette": [],
+  "meta": {
+    "tile": true
+  }
+}

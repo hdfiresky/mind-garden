@@ -1,0 +1,24 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "shrine",
+  "width": 32,
+  "height": 40,
+  "frames": 1,
+  "cols": 1,
+  "rows": 1,
+  "anchor": [
+    16,
+    40
+  ],
+  "fps": 8.0,
+  "scale_class": "world",
+  "layers": [
+    "shadow",
+    "base",
+    "detail",
+    "glow"
+  ],
+  "tags": [],
+  "palette": [],
+  "meta": {}
+}

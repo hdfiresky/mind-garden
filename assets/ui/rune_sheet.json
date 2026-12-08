@@ -1,0 +1,29 @@
+{
+  "format": "artkit.asset.v1",
+  "name": "rune_sheet",
+  "width": 16,
+  "height": 16,
+  "frames": 6,
+  "cols": 6,
+  "rows": 1,
+  "anchor": [
+    8,
+    8
+  ],
+  "fps": 3.3333333333333335,
+  "scale_class": "ui",
+  "layers": [
+    "glyph"
+  ],
+  "tags": [
+    {
+      "name": "all",
+      "from": 1,
+      "to": 6,
+      "duration_ms": 300,
+      "direction": "forward"
+    }
+  ],
+  "palette": [],
+  "meta": {}
+}
