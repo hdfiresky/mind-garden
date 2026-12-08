@@ -85,7 +85,7 @@ python tools/make_icons.py                                # only when the app ic
 powershell -ExecutionPolicy Bypass -File tools/export.ps1  # APK + EXE
 ```
 
-`tools/export.ps1` writes `build/android/MindGarden-1.0.0-arm64-v8a.apk`
+`tools/export.ps1` writes `build/android/MindGarden-1.0.1-arm64-v8a.apk`
 (arm64-v8a only, ~26 MB) and `build/windows/MindGarden.exe` (one self-contained
 x86_64 binary, ~105 MB). The presets carry no signing key, so the APK is
 exported unsigned and then signed with `apksigner` using the release key kept

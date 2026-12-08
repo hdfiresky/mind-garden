@@ -27,6 +27,12 @@ var _shot_timer := -1.0
 
 func _ready() -> void:
 	_read_cli()
+	# Phones get fractional scaling so the 16:9 stage fills the display height;
+	# desktop keeps whole-number scaling. Either way the stage is centred.
+	if OS.has_feature("mobile"):
+		var win := get_window()
+		win.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		win.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	save = GameData.load_save(save_path)
 	audio = AudioScript.new()
 	audio.name = "Audio"

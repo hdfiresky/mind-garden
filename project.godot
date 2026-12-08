@@ -6,7 +6,7 @@ config_version=5
 [application]
 
 config/name="Mind Garden"
-config/version="1.0.0"
+config/version="1.0.1"
 run/main_scene="res://scenes/Main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://assets/ui/app_icon.png"
@@ -18,8 +18,9 @@ window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/stretch/aspect="keep"
 window/stretch/scale_mode="integer"
+window/handheld/orientation=4
 
 [physics]
 
@@ -28,6 +29,7 @@ common/physics_ticks_per_second=60
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
+renderer/environment/defaults/default_clear_color=Color(0.106, 0.102, 0.2, 1)
 renderer/rendering_method.mobile="gl_compatibility"
 textures/canvas_textures/default_texture_filter=0
 textures/vram_compression/import_etc2_astc=true

@@ -31,7 +31,7 @@ $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 $env:PATH = "$env:JAVA_HOME\bin;" + $env:PATH
 
 if ($Android) {
-    $apk = "build/android/MindGarden-1.0.0-arm64-v8a.apk"
+    $apk = "build/android/MindGarden-1.0.1-arm64-v8a.apk"
     New-Item -ItemType Directory (Split-Path $apk) -Force | Out-Null
     $code = 0
     & $godot --headless --path $root --export-release "Android ARM64" $apk 2>&1 | Out-Host
